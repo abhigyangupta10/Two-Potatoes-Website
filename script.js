@@ -1,5 +1,40 @@
-// Videos: only the ones near the screen load and play; everything else stays
-// paused, so the device never decodes more than a couple of videos at a time
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ---------- Nav: shadow once the page moves, menu button on small screens ----------
+const nav = document.querySelector(".nav");
+const toggle = document.querySelector(".nav__toggle");
+if (nav) {
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      nav.classList.toggle("is-scrolled", window.scrollY > 8);
+      ticking = false;
+    });
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  const setMenu = (open) => {
+    nav.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  toggle.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+  nav.querySelectorAll(".nav__links a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("is-open")) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("click", (e) => {
+    if (nav.classList.contains("is-open") && !nav.contains(e.target)) setMenu(false);
+  });
+}
+
+// ---------- Videos: only the ones near the screen load and play ----------
 const videos = document.querySelectorAll("video:not(.player__video)");
 const onScreen = new Set();
 let videosOnHold = false; // true while the pop-up player has the screen
@@ -22,11 +57,10 @@ if (videos.length) {
         }
       });
     },
-    { rootMargin: "200px 0px" }
+    { rootMargin: "150px 150px" }
   );
   videos.forEach((v) => videoObserver.observe(v));
 
-  // pause everything in a background tab, resume what's on screen when back
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) videos.forEach((v) => v.pause());
     else onScreen.forEach(play);
@@ -35,8 +69,88 @@ if (videos.length) {
   window.addEventListener("pointerdown", () => onScreen.forEach(play), { once: true });
 }
 
-// Our Work pop-up: a tile opens its film with sound. One <video> serves every tile
-// and the background videos pause while it plays, so only one video is decoding
+// ---------- Hero rail: drag sideways with a mouse (touch scrolls natively) ----------
+const rail = document.querySelector(".rail");
+if (rail) {
+  let startX = 0;
+  let startScroll = 0;
+  let dragging = false;
+  let moved = false;
+
+  rail.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    dragging = true;
+    moved = false;
+    startX = e.clientX;
+    startScroll = rail.scrollLeft;
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    if (!moved && Math.abs(dx) > 6) {
+      moved = true;
+      rail.classList.add("is-dragging");
+    }
+    if (moved) rail.scrollLeft = startScroll - dx;
+  });
+  const end = () => {
+    if (!dragging) return;
+    dragging = false;
+    if (!moved) return;
+    // let snapping settle on the nearest card after the drag
+    const left = rail.scrollLeft;
+    rail.classList.remove("is-dragging");
+    rail.scrollLeft = left;
+  };
+  window.addEventListener("pointerup", end);
+  window.addEventListener("pointercancel", end);
+  // a drag must not count as a click on a card
+  rail.addEventListener("click", (e) => {
+    if (moved) {
+      e.preventDefault();
+      e.stopPropagation();
+      moved = false;
+    }
+  }, true);
+}
+
+// ---------- Industries marquee: only runs while it is on screen ----------
+const marquee = document.querySelector(".marquee");
+if (marquee && !reduceMotion) {
+  new IntersectionObserver(([entry]) => marquee.classList.toggle("is-on", entry.isIntersecting)).observe(marquee);
+}
+
+// ---------- Scroll reveal: elements already on screen are never hidden ----------
+const reveals = document.querySelectorAll(".reveal");
+if (reveals.length && !reduceMotion && "IntersectionObserver" in window) {
+  const vh = window.innerHeight;
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        // small stagger for siblings that arrive together
+        const siblings = [...el.parentElement.children].filter((c) => c.classList.contains("is-pre"));
+        const i = Math.max(0, siblings.indexOf(el));
+        el.style.transitionDelay = `${Math.min(i, 5) * 70}ms`;
+        el.classList.remove("is-pre");
+        el.addEventListener("transitionend", () => (el.style.transitionDelay = ""), { once: true });
+        revealObserver.unobserve(el);
+      });
+    },
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+  );
+  reveals.forEach((el) => {
+    if (el.getBoundingClientRect().top > vh * 0.92) {
+      el.classList.add("is-pre");
+      revealObserver.observe(el);
+    }
+  });
+}
+
+// ---------- Pop-up player: a card opens its film with sound ----------
+// The card shows Assets/Videos/web/X.mp4 muted; its film is Assets/Videos/play/<size>/X.mp4.
+// One <video> serves every card and the background videos pause while it plays.
 const player = document.querySelector(".player");
 if (player) {
   const film = player.querySelector(".player__video");
@@ -56,31 +170,22 @@ if (player) {
   let lowest = 0;
   const pickSize = () => {
     const phone = Math.max(screen.width, screen.height) < 1100 || navigator.deviceMemory <= 2;
-    // effectiveType follows latency, a fast line with a slow first response reads as 3g too
     const slow = net && (net.saveData || /2g/.test(net.effectiveType) || (net.effectiveType === "3g" && net.downlink < 1));
     return sizes[Math.max(slow ? 2 : phone ? 1 : 0, lowest)];
   };
 
-  // the tile plays Assets/Videos/web/X.mp4, its film is Assets/Videos/play/1080/X.mp4.
-  // data-more names the tile's other films, kept in the same folders
   const filmsOf = (btn) => {
-    const tile = btn.parentElement.querySelector("video");
-    const src = tile.getAttribute("src");
-    const poster = tile.getAttribute("poster");
-    const more = btn.dataset.more ? btn.dataset.more.split(",") : [];
-    return [
-      { src, poster },
-      ...more.map((name) => ({
-        src: src.replace(/[^/]+\.mp4$/, `${name}.mp4`),
-        poster: poster.replace(/[^/]+\.jpg$/, `${name}.jpg`),
-      })),
-    ];
+    const names = [btn.dataset.film, ...(btn.dataset.more ? btn.dataset.more.split(",") : [])];
+    return names.map((name) => ({
+      name: encodeURIComponent(name.trim()),
+      poster: `Assets/posters/${encodeURIComponent(name.trim())}.jpg`,
+    }));
   };
-  const load = ({ src, poster }) => {
-    const sized = src.replace("/web/", `/play/${pickSize()}/`);
-    if (film.getAttribute("src") === sized) return;
+  const load = ({ name, poster }) => {
+    const src = `Assets/Videos/play/${pickSize()}/${name}.mp4`;
+    if (film.getAttribute("src") === src) return;
     film.poster = poster;
-    film.src = sized;
+    film.src = src;
   };
 
   const start = () => {
@@ -106,7 +211,6 @@ if (player) {
     film.parentElement.classList.add("is-loading");
     clearTimeout(stallTimer);
     if (film.getAttribute("src").includes(`/play/${sizes[sizes.length - 1]}/`)) return;
-    // the first frame gets more patience than a stall in the middle of the film
     stallTimer = setTimeout(stepDown, film.currentTime > 0 ? 1000 : 4000);
   };
   const buffered = () => {
@@ -120,8 +224,7 @@ if (player) {
   film.addEventListener("waiting", buffering);
   ["playing", "pause", "error"].forEach((type) => film.addEventListener(type, buffered));
 
-  // The reel: one slide per film, with the one <video> on the slide in view and posters
-  // on the others. Phones let the film that started from the tap keep its sound later on
+  // one slide per film: the <video> sits on the slide in view, posters on the others
   let films = [];
   let current = 0;
   let heading = "";
@@ -156,7 +259,6 @@ if (player) {
     mark();
   };
 
-  // buttons, keys and the wheel: called inside the input, so the sound is never in doubt
   const go = (step) => {
     const slide = slides[current + step];
     if (!slide) return;
@@ -164,7 +266,6 @@ if (player) {
     reel.scrollTo({ top: slide.offsetTop });
   };
 
-  // a swipe scrolls the reel by itself, the film changes once the next slide takes over
   const onSlide = new IntersectionObserver(
     (entries) => {
       entries.forEach(({ target, isIntersecting }) => {
@@ -175,7 +276,6 @@ if (player) {
     { root: reel, threshold: 0.6 }
   );
 
-  // a wheel tick is too short for the snap to carry over, so it turns a whole slide
   let wheelAt = 0;
   reel.addEventListener(
     "wheel",
@@ -189,8 +289,8 @@ if (player) {
     { passive: false }
   );
 
-  // on the document: the button in focus can hide itself on the last slide
   document.addEventListener("keydown", (e) => {
+    if (!player.open) return;
     const step = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key];
     if (!step || films.length < 2) return;
     e.preventDefault();
@@ -207,13 +307,13 @@ if (player) {
     reel.style.setProperty("--ratio", btn.dataset.ratio);
     firstSlide.querySelector(".player__poster").src = films[0].poster;
     films.slice(1).forEach(addSlide);
-    heading = btn.parentElement.querySelector(".board__heading").textContent;
+    heading = btn.dataset.title || "";
     mark();
     root.style.setProperty("--scrollbar", `${window.innerWidth - root.clientWidth}px`);
     videosOnHold = true;
     videos.forEach((v) => v.pause());
     player.showModal();
-    reel.scrollTo({ top: 0, behavior: "instant" }); // a closed dialog remembers where it was
+    reel.scrollTo({ top: 0, behavior: "instant" });
     slides.forEach((slide) => onSlide.observe(slide));
     // has to stay inside the click, or browsers block the sound
     film.muted = false;
@@ -221,11 +321,11 @@ if (player) {
     buffering();
   };
 
-  document.querySelectorAll(".board__play").forEach((btn) => {
+  document.querySelectorAll(".card__play").forEach((btn) => {
     // with a mouse the hover buffers the film, so the click starts it right away
     let hoverTimer;
     btn.addEventListener("pointerenter", (e) => {
-      if (e.pointerType === "mouse" && !(net && net.saveData)) hoverTimer = setTimeout(() => load(filmsOf(btn)[0]), 150);
+      if (e.pointerType === "mouse" && !(net && net.saveData)) hoverTimer = setTimeout(() => load(filmsOf(btn)[0]), 200);
     });
     btn.addEventListener("pointerleave", () => clearTimeout(hoverTimer));
     btn.addEventListener("click", () => {
@@ -255,130 +355,15 @@ if (player) {
   });
 }
 
-// Scroll-reveal for the tilted service cards
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.15 }
-);
-
-document.querySelectorAll(".service-card").forEach((card) => observer.observe(card));
-
-// Hand-drawn arrows scroll the "details" cards one card at a time
-const detailsTrack = document.querySelector(".details__track");
-if (detailsTrack) {
-  const prevBtn = document.querySelector(".details__arrow--prev");
-  const nextBtn = document.querySelector(".details__arrow--next");
-
-  const step = () => {
-    const card = detailsTrack.querySelector(".detail-card");
-    const gap = parseFloat(getComputedStyle(detailsTrack).columnGap) || 0;
-    return card ? card.offsetWidth + gap : detailsTrack.clientWidth;
-  };
-
-  const updateArrows = () => {
-    const max = detailsTrack.scrollWidth - detailsTrack.clientWidth - 2;
-    prevBtn.disabled = detailsTrack.scrollLeft <= 2;
-    nextBtn.disabled = detailsTrack.scrollLeft >= max;
-  };
-
-  prevBtn.addEventListener("click", () => detailsTrack.scrollBy({ left: -step(), behavior: "smooth" }));
-  nextBtn.addEventListener("click", () => detailsTrack.scrollBy({ left: step(), behavior: "smooth" }));
-  detailsTrack.addEventListener("scroll", updateArrows, { passive: true });
-  window.addEventListener("resize", updateArrows);
-  updateArrows();
-}
-
-// Butterfly that follows the scroll: zig-zags side to side as the page goes down
-const traveller = document.querySelector(".butterfly--1");
-if (traveller && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  document.body.appendChild(traveller);
-  traveller.classList.add("butterfly--travel");
-
-  const SWINGS = 5; // half-crossings over the whole page
-  const pos = { x: 0, y: 0, tilt: 0 };
-
-  // page height is measured once (and on resize), not every frame
-  let vw = 0, vh = 0, maxScroll = 1;
-  const measure = () => {
-    vw = window.innerWidth;
-    vh = window.innerHeight;
-    maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
-  };
-  measure();
-
-  const target = () => {
-    const p = Math.min(1, window.scrollY / maxScroll);
-    const sideMargin = Math.min(0.14, 60 / vw);
-    const x = vw * (sideMargin + (1 - 2 * sideMargin) * (0.5 - 0.5 * Math.cos(p * Math.PI * SWINGS)));
-    const y = vh * (0.24 + 0.4 * Math.sin(p * Math.PI));
-    return { x, y };
-  };
-
-  Object.assign(pos, target());
-
-  // the frame loop only runs while the butterfly is still catching up
-  let running = false;
-  const tick = () => {
-    const t = target();
-    const dx = t.x - pos.x;
-    const dy = t.y - pos.y;
-    pos.x += dx * 0.08;
-    pos.y += dy * 0.08;
-    const tiltTarget = Math.max(-35, Math.min(35, dx * 0.6));
-    pos.tilt += (tiltTarget - pos.tilt) * 0.1;
-    traveller.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0) rotate(${pos.tilt}deg)`;
-
-    if (Math.abs(dx) < 0.3 && Math.abs(dy) < 0.3 && Math.abs(tiltTarget - pos.tilt) < 0.3) {
-      running = false;
-      return;
-    }
-    requestAnimationFrame(tick);
-  };
-  const wake = () => {
-    if (running) return;
-    running = true;
-    requestAnimationFrame(tick);
-  };
-
-  window.addEventListener("scroll", wake, { passive: true });
-  window.addEventListener("resize", () => { measure(); wake(); });
-  window.addEventListener("load", () => { measure(); wake(); });
-  wake();
-}
-
-// "Make it unmissable" tile: cycle the slides with hard cuts (only while visible)
-const shoutTile = document.querySelector(".board__tile--shout");
-const shoutSlides = shoutTile ? shoutTile.querySelectorAll(".shout") : [];
-if (shoutSlides.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  let current = 0;
-  let timer = null;
-  const next = () => {
-    shoutSlides[current].classList.remove("is-active");
-    current = (current + 1) % shoutSlides.length;
-    shoutSlides[current].classList.add("is-active");
-  };
-  new IntersectionObserver(([entry]) => {
-    clearInterval(timer);
-    timer = entry.isIntersecting ? setInterval(next, 1800) : null;
-  }).observe(shoutTile);
-}
-
-// Project brief form: send to hola@twopotatoes.io via FormSubmit without leaving the page
+// ---------- Brief form: send to hola@twopotatoes.io via FormSubmit without leaving the page ----------
 const brief = document.querySelector(".brief");
 if (brief) {
   const status = brief.querySelector(".brief__status");
   const submit = brief.querySelector(".brief__submit");
-
   const honey = brief.querySelector(".brief__honey");
   const loadedAt = Date.now();
   let lastSent = 0;
+  const thanks = "Thanks! We got your application and will be in touch soon.";
 
   brief.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -388,10 +373,9 @@ if (brief) {
     if (honey.value || Date.now() - loadedAt < 3000) {
       brief.reset();
       status.classList.add("is-ok");
-      status.textContent = "Thanks! We got your brief and will be in touch soon.";
+      status.textContent = thanks;
       return;
     }
-    // one enquiry per minute from the same visitor
     if (Date.now() - lastSent < 60000) {
       status.classList.add("is-error");
       status.textContent = "Already sent! Please wait a minute before sending again.";
@@ -413,7 +397,7 @@ if (brief) {
       lastSent = Date.now();
       brief.reset();
       status.classList.add("is-ok");
-      status.textContent = "Thanks! We got your brief and will be in touch soon.";
+      status.textContent = thanks;
     } catch (err) {
       status.classList.add("is-error");
       status.textContent = "Something went wrong. Please email us at hola@twopotatoes.io";

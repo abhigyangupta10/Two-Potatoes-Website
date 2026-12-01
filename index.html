@@ -2,461 +2,461 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://formsubmit.co; form-action https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
-  <title>Two Potatoes — AI Film &amp; Video Production AIgency</title>
-  <meta name="description" content="Two Potatoes is an AIgency making cinematic AI films, ads and content for brands in every industry: product, fashion, luxury, real estate, hospitality and more." />
-  <meta property="og:title" content="Two Potatoes — AI Film &amp; Video Production AIgency" />
-  <meta property="og:description" content="Cinematic AI films, ad campaigns, product visuals, avatars and social content for brands that refuse to look like everyone else." />
+  <title>Two Potatoes — AI Video Production AIgency</title>
+  <meta name="description" content="Two Potatoes is an AIgency making AI videos for social, ads and brand films. Hyper-realistic, art-directed and fast. Get your first video FREE." />
+  <meta name="theme-color" content="#ffffff" />
+  <meta property="og:title" content="Two Potatoes — AI videos made for brands" />
+  <meta property="og:description" content="AI videos for Meta, TikTok, YouTube and the big screen. Studio craft, AI speed. Your first video is FREE." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://www.twopotatoes.io/Assets/posters/Landing%20Page.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,900&family=Poppins:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=30" />
+  <script src="script.js?v=30" defer></script>
 </head>
 <body>
 
-  <!-- ===================== NAV (over sky) ===================== -->
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===================== OFFER BAR ===================== -->
+  <div class="topbar">
+    <p>10 brands a month, <a href="#contact">10 FREE videos.</a> Apply before the slots run out.</p>
+  </div>
+
+  <!-- ===================== NAV ===================== -->
   <header class="nav">
-    <nav class="nav__inner">
-      <a href="#" class="nav__logo" aria-label="Two Potatoes">
-        <img class="nav__logo-img" src="Assets/Logo/Logo%20White.png" alt="Two Potatoes" />
+    <div class="nav__inner wrap">
+      <a href="#top" class="nav__logo" aria-label="Two Potatoes, back to top">
+        <img src="Assets/Logo/Logo%20Black%20Wide.png" alt="Two Potatoes" width="480" height="182" />
       </a>
-      <div class="nav__center">
-        <a href="#intro" class="nav__link">About</a>
-        <a href="#services" class="nav__link">What We Do</a>
-        <a href="#board" class="nav__link">Our Work</a>
-        <a href="#details" class="nav__link">Process</a>
-        <a href="#contact" class="nav__link">Contact</a>
-      </div>
-      <div class="nav__right">
-        <a href="https://www.instagram.com/twopotatoes.ai/" class="nav__social" aria-label="Two Potatoes on Instagram" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="#fff" stroke="none"/></svg>
-        </a>
-        <a href="#contact" class="btn btn--white btn--sm">Work With Us</a>
-      </div>
-    </nav>
+      <nav class="nav__links" id="nav-links" aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#playbook">Playbook</a>
+        <a href="#services">Services</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact us</a>
+        <a href="#contact" class="btn btn--pink nav__menu-cta">Get a FREE video</a>
+      </nav>
+      <a href="#contact" class="btn btn--pink nav__cta">Get a FREE video</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
   </header>
 
-  <!-- ===================== MEADOW HERO ===================== -->
-  <section class="meadow meadow--video" id="about">
-    <!-- background video -->
-    <video class="meadow__video" autoplay muted loop playsinline preload="auto" poster="Assets/posters/Landing%20Page.jpg" src="Assets/web/Landing%20Page.mp4"></video>
+  <main id="main">
 
-    <!-- sky & clouds (CSS fallback, hidden when video is active) -->
-    <div class="cloud cloud--1"></div>
-    <div class="cloud cloud--2"></div>
-    <div class="cloud cloud--3"></div>
-    <div class="cloud cloud--4"></div>
-
-    <!-- ghost word behind the cards -->
-    <div class="meadow__wordmark">
-      <span class="meadow__ghost"><span class="meadow__ghost-ai">AI</span>GENCY</span>
-      <span class="meadow__tagline">Cinematic AI Video For Brands</span>
-    </div>
-
-    <!-- rolling hills -->
-    <div class="hill hill--back-left"></div>
-    <div class="hill hill--back-right"></div>
-    <div class="hill hill--left"></div>
-    <div class="hill hill--right"></div>
-    <div class="hill hill--front"></div>
-
-    <!-- flowers -->
-    <svg class="flowers flowers--left" viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg">
-      <g class="flower"><line x1="30" y1="118" x2="30" y2="80" stroke="#3f9243" stroke-width="4"/><path d="M20 82 Q20 62 30 58 Q40 62 40 82 Q35 90 30 90 Q25 90 20 82Z" fill="#ff5fa2"/></g>
-      <g class="flower"><line x1="70" y1="118" x2="70" y2="72" stroke="#3f9243" stroke-width="4"/><circle cx="70" cy="62" r="7" fill="#ffd94a"/><g fill="#ffffff"><circle cx="70" cy="48" r="8"/><circle cx="83" cy="57" r="8"/><circle cx="78" cy="72" r="8"/><circle cx="62" cy="72" r="8"/><circle cx="57" cy="57" r="8"/></g><circle cx="70" cy="60" r="6" fill="#ffb01f"/></g>
-      <g class="flower"><line x1="120" y1="118" x2="120" y2="86" stroke="#3f9243" stroke-width="4"/><path d="M111 88 Q111 70 120 66 Q129 70 129 88 Q125 95 120 95 Q115 95 111 88Z" fill="#b06cf5"/></g>
-      <g class="flower"><line x1="170" y1="118" x2="170" y2="78" stroke="#3f9243" stroke-width="4"/><path d="M160 80 Q160 60 170 56 Q180 60 180 80 Q175 88 170 88 Q165 88 160 80Z" fill="#ff8c42"/></g>
-    </svg>
-    <svg class="flowers flowers--right" viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg">
-      <g class="flower"><line x1="40" y1="118" x2="40" y2="76" stroke="#3f9243" stroke-width="4"/><path d="M30 78 Q30 58 40 54 Q50 58 50 78 Q45 86 40 86 Q35 86 30 78Z" fill="#ff5fa2"/></g>
-      <g class="flower"><line x1="95" y1="118" x2="95" y2="70" stroke="#3f9243" stroke-width="4"/><circle cx="95" cy="60" r="7" fill="#ffd94a"/><g fill="#ffffff"><circle cx="95" cy="46" r="8"/><circle cx="108" cy="55" r="8"/><circle cx="103" cy="70" r="8"/><circle cx="87" cy="70" r="8"/><circle cx="82" cy="55" r="8"/></g><circle cx="95" cy="58" r="6" fill="#ffb01f"/></g>
-      <g class="flower"><line x1="150" y1="118" x2="150" y2="84" stroke="#3f9243" stroke-width="4"/><path d="M141 86 Q141 68 150 64 Q159 68 159 86 Q155 93 150 93 Q145 93 141 86Z" fill="#5aa9ff"/></g>
-      <g class="flower"><line x1="195" y1="118" x2="195" y2="80" stroke="#3f9243" stroke-width="4"/><path d="M186 82 Q186 62 195 58 Q204 62 204 82 Q200 90 195 90 Q190 90 186 82Z" fill="#ffd94a"/></g>
-    </svg>
-
-    <!-- butterflies -->
-    <div class="butterfly butterfly--1"><span class="butterfly__wing butterfly__wing--l"></span><span class="butterfly__wing butterfly__wing--r"></span></div>
-    <div class="butterfly butterfly--2"><span class="butterfly__wing butterfly__wing--l"></span><span class="butterfly__wing butterfly__wing--r"></span></div>
-    <div class="butterfly butterfly--3"><span class="butterfly__wing butterfly__wing--l"></span><span class="butterfly__wing butterfly__wing--r"></span></div>
-
-    <!-- tilted cards fan -->
-    <div class="fan">
-      <span class="sticker sticker--left">Think Bigger</span>
-      <span class="sticker sticker--right">No Shoot Needed</span>
-
-      <div class="fan__card fan__card--1">
-        <video class="fan__video" src="Assets/Hero%20Section/web/Watch%20AI%20Video.mp4" poster="Assets/posters/Watch%20AI%20Video.jpg" autoplay muted loop playsinline preload="metadata"></video>
-      </div>
-
-      <div class="fan__card fan__card--2">
-        <video class="fan__video" src="Assets/Hero%20Section/web/13th%20Aug.mp4" poster="Assets/posters/13th%20Aug.jpg" autoplay muted loop playsinline preload="metadata"></video>
-      </div>
-
-      <div class="fan__card fan__card--3">
-        <video class="fan__video" src="Assets/Hero%20Section/web/Double%20Horse.mp4" poster="Assets/posters/Double%20Horse.jpg" autoplay muted loop playsinline preload="metadata"></video>
-      </div>
-
-      <div class="fan__card fan__card--4">
-        <video class="fan__video" src="Assets/Hero%20Section/web/24th%20Aug.mp4" poster="Assets/posters/24th%20Aug.jpg" autoplay muted loop playsinline preload="metadata"></video>
-      </div>
-    </div>
-
-    <!-- CTA -->
-    <div class="meadow__cta">
-      <a href="#contact" class="btn btn--white btn--lg">Start Your AI Film</a>
-      <span class="meadow__note">AI-powered. Human-directed.</span>
-    </div>
-  </section>
-
-  <div class="page-flow">
-
-  <!-- ===================== INTRO ===================== -->
-  <section class="intro" id="intro">
-    <div class="intro__grid">
-      <div class="intro__text">
-        <h2 class="intro__title">Two Potatoes</h2>
-        <p class="intro__lead">We’re Two Potatoes, an AIgency making cinematic AI films, ads and content for brands that refuse to look like everyone else.</p>
-        <p class="intro__body">Product launches, fashion drops, luxury stories, property launches, hotel and restaurant campaigns. We combine sharp ideas, real filmmaking craft and generative AI to make visuals that would normally need a full crew, a location and a big budget. No crews, no permits, no waiting. Just work that stops the scroll and starts the conversation.</p>
-      </div>
-      <div class="intro__media">
-        <div class="intro__video-frame">
-          <video src="Assets/Videos/web/Launch.mp4" poster="Assets/posters/Launch.jpg" muted loop playsinline preload="none"></video>
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>AI video production AIgency</p>
+        <h1 class="hero__title">AI videos. Made for brands. <span class="hl">Built to be watched.</span></h1>
+        <div class="hero__row">
+          <div class="hero__copy">
+            <p class="hero__lead">Videos for Meta, TikTok, Instagram and YouTube. AI speed, studio taste. Ads built to test, cinematic content built to stop the scroll.</p>
+            <p class="caps">Hyper-realistic, fast, scalable, scroll-stopping</p>
+          </div>
+          <div class="hero__actions">
+            <a href="#contact" class="btn btn--pink btn--lg">Get my FREE video <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 L12 4 M5.5 4 H12 V10.5"/></svg></a>
+            <a href="#work" class="btn btn--ghost btn--lg">See our work</a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ===================== BRAND BOARD (bento grid) ===================== -->
-  <section class="board" id="board" aria-labelledby="board-title">
-    <div class="details__head">
-      <span class="details__eyebrow">Our work</span>
-      <h2 class="details__title" id="board-title">Films that <br/>move people</h2>
-    </div>
-
-    <div class="board__grid">
-
-      <div class="board__tile board__tile--film">
-        <video class="board__video board__video--cover" src="Assets/Videos/web/Real%20Estate.mp4" poster="Assets/posters/Real%20Estate.jpg" muted loop playsinline preload="none"></video>
-        <h3 class="board__heading">Real Estate</h3>
-        <button class="board__play" type="button" data-ratio="16 / 9" aria-label="Play Real Estate video with sound"></button>
-      </div>
-
-      <div class="board__tile board__tile--face">
-        <video class="board__video board__video--cover" src="Assets/Videos/web/Product.mp4" poster="Assets/posters/Product.jpg" muted loop playsinline preload="none"></video>
-        <h3 class="board__heading">Product</h3>
-        <button class="board__play" type="button" data-ratio="9 / 16" data-more="Perfume" aria-label="Play Product videos with sound"></button>
-      </div>
-
-      <div class="board__tile board__tile--sign">
-        <video class="board__video board__video--cover" src="Assets/Videos/web/Apple%20AI.mp4" poster="Assets/posters/Apple%20AI.jpg" muted loop playsinline preload="none"></video>
-        <h3 class="board__heading">Commercial</h3>
-        <button class="board__play" type="button" data-ratio="9 / 16" aria-label="Play Commercial video with sound"></button>
-      </div>
-
-      <div class="board__tile board__tile--logo">
-        <img src="Assets/Logo/Logo%20Black.png" alt="Two Potatoes" loading="lazy" decoding="async" />
-      </div>
-
-      <div class="board__tile board__tile--phone">
-        <video class="board__video board__video--cover" src="Assets/Videos/web/Cecil%20Wright%20-%20Felicita.mp4" poster="Assets/posters/Cecil%20Wright%20-%20Felicita.jpg" muted loop playsinline preload="none"></video>
-        <h3 class="board__heading">Luxury</h3>
-        <button class="board__play" type="button" data-ratio="16 / 9" aria-label="Play Luxury video with sound"></button>
-      </div>
-
-      <div class="board__tile board__tile--for">
-        <video class="board__video board__video--cover" src="Assets/Videos/web/Bikini.mp4" poster="Assets/posters/Bikini.jpg" muted loop playsinline preload="none"></video>
-        <h3 class="board__heading">Lifestyle</h3>
-        <button class="board__play" type="button" data-ratio="9 / 16" aria-label="Play Lifestyle video with sound"></button>
-      </div>
-
-      <div class="board__tile board__tile--shout" aria-live="off">
-        <div class="shout shout--1 is-active"><p class="shout__mega">Make it<br/>unmissable</p></div>
-        <div class="shout shout--2"><p class="shout__body">Two Potatoes is an AIgency making films, ads and content<br/>for brands in every industry, anywhere in the world.</p></div>
-        <div class="shout shout--3"><p class="shout__caps">People don't read brochures.<br/>They watch.</p></div>
-        <div class="shout shout--4"><p class="shout__serif">Every launch deserves<br/>a premiere</p></div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ===================== DETAILS (scrollable cards) ===================== -->
-  <section class="details" id="details">
-
-    <!-- corner stickers -->
-    <svg class="details__sticker details__sticker--left" viewBox="0 0 120 120" aria-hidden="true">
-      <path d="M60 4 L72 20 L92 14 L94 34 L114 40 L104 58 L116 76 L96 82 L94 102 L74 98 L60 116 L46 98 L26 102 L24 82 L4 76 L16 58 L6 40 L26 34 L28 14 L48 20 Z" fill="#ff5964"/>
-      <text x="60" y="56" text-anchor="middle">MADE</text>
-      <text x="60" y="76" text-anchor="middle">WITH AI</text>
-    </svg>
-    <svg class="details__sticker details__sticker--right" viewBox="0 0 120 120" aria-hidden="true">
-      <circle cx="60" cy="60" r="54" fill="#8fd3ff" stroke="#1d1d1d" stroke-width="3"/>
-      <circle cx="60" cy="60" r="40" fill="none" stroke="#1d1d1d" stroke-width="2" stroke-dasharray="4 6"/>
-      <text x="60" y="56" text-anchor="middle">HUMAN</text>
-      <text x="60" y="76" text-anchor="middle">DIRECTED</text>
-    </svg>
-
-    <div class="details__head">
-      <span class="details__eyebrow">How we work</span>
-      <h2 class="details__title">From idea <br/>to reel</h2>
-    </div>
-
-    <div class="details__slider">
-      <button class="details__arrow details__arrow--prev" type="button" aria-label="Previous cards">
-        <svg viewBox="0 0 60 40" aria-hidden="true">
-          <path d="M56 22 C44 19, 30 23, 8 20"/>
-          <path d="M20 8 C15 13, 11 16, 7 20 C11 24, 15 28, 21 33"/>
-        </svg>
-      </button>
-
-      <div class="details__track">
-        <article class="detail-card detail-card--purple">
-          <svg class="detail-card__art" viewBox="0 0 240 120" aria-hidden="true">
-            <path d="M0 60 C30 52 60 82 96 88 C106 90 112 92 118 92"/>
-            <path d="M118 86 C106 76 100 64 100 52 A24 24 0 0 1 148 52 C148 64 142 76 130 86 Z"/>
-            <path d="M118 92 H130 M120 98 H128"/>
-            <path d="M114 60 L119 51 L124 60 L129 51 L134 60"/>
-            <path d="M124 14 V6 M98 24 L92 18 M150 24 L156 18"/>
-            <path d="M130 92 C150 92 170 70 200 66 C215 64 228 60 240 60"/>
-          </svg>
-          <span class="detail-card__num">01</span>
-          <h3 class="detail-card__title">Ideas first, AI second</h3>
-          <p class="detail-card__text">Every project starts with a sharp concept and a clear story. Send us a brief, product shots, renders or a mood board and we build from there.</p>
-        </article>
-
-        <article class="detail-card detail-card--orange">
-          <svg class="detail-card__art" viewBox="0 0 240 120" aria-hidden="true">
-            <path d="M0 60 C30 52 60 74 98 72"/>
-            <path d="M98 58 H150 V96 H98 Z"/>
-            <path d="M98 58 L146 44 L150 52 L102 66"/>
-            <path d="M110 54 L116 47 M124 50 L130 43 M138 46 L144 40"/>
-            <path d="M108 74 H140 M108 84 H128"/>
-            <path d="M150 72 C180 66 210 56 240 60"/>
-          </svg>
-          <span class="detail-card__num">02</span>
-          <h3 class="detail-card__title">Shot like a real production</h3>
-          <p class="detail-card__text">Lighting, camera moves, colour and pacing directed like a real shoot, from macro product details to sweeping aerials.</p>
-        </article>
-
-        <article class="detail-card detail-card--pink">
-          <svg class="detail-card__art" viewBox="0 0 240 120" aria-hidden="true">
-            <path d="M0 60 C30 70 60 48 100 60"/>
-            <path d="M108 24 H132 A8 8 0 0 1 140 32 V88 A8 8 0 0 1 132 96 H108 A8 8 0 0 1 100 88 V32 A8 8 0 0 1 108 24 Z"/>
-            <path d="M115 49 L129 58 L115 67 Z"/>
-            <path d="M116 31 H124"/>
-            <path d="M140 60 C170 48 200 74 240 60"/>
-          </svg>
-          <span class="detail-card__num">03</span>
-          <h3 class="detail-card__title">Made for every channel</h3>
-          <p class="detail-card__text">Instagram and TikTok reels, Meta and YouTube ads, websites, WhatsApp shares, events and the big screen.</p>
-        </article>
-
-        <article class="detail-card detail-card--yellow">
-          <svg class="detail-card__art" viewBox="0 0 240 120" aria-hidden="true">
-            <path d="M0 60 C20 66 40 54 62 58 H112 L96 86 L150 36 L134 62 H180 C205 62 222 56 240 60"/>
-            <path d="M52 40 H30 M58 80 H32 M190 44 H210"/>
-          </svg>
-          <span class="detail-card__num">04</span>
-          <h3 class="detail-card__title">Launch-day speed</h3>
-          <p class="detail-card__text">Clear timelines, quick revisions and one team from concept to delivery, so your film is live before the launch, not after it.</p>
-        </article>
-
-        <article class="detail-card detail-card--blue">
-          <svg class="detail-card__art" viewBox="0 0 240 120" aria-hidden="true">
-            <path d="M0 60 C30 50 60 84 120 80 C170 84 200 52 240 60"/>
-            <path d="M120 80 C96 64 88 50 96 40 C104 30 116 32 120 42 C124 32 136 30 144 40 C152 50 144 64 120 80 Z"/>
-            <path d="M172 24 V38 M165 31 H179"/>
-          </svg>
-          <span class="detail-card__num">05</span>
-          <h3 class="detail-card__title">Built around your brand</h3>
-          <p class="detail-card__text">Your colours, products, characters and tone stay consistent across every film, ad and post we make.</p>
-        </article>
-
-        <article class="detail-card detail-card--green">
-          <svg class="detail-card__art" viewBox="0 0 240 120" aria-hidden="true">
-            <path d="M0 60 C30 60 50 40 80 52 C100 60 96 84 80 80 C64 76 72 48 100 46 C130 44 140 70 170 60 C182 56 190 50 196 42"/>
-            <path d="M210 24 Q212 38 226 40 Q212 42 210 56 Q208 42 194 40 Q208 38 210 24 Z"/>
-            <path d="M232 18 V26 M228 22 H236"/>
-          </svg>
-          <span class="detail-card__num">06</span>
-          <h3 class="detail-card__title">Speaks every audience's language</h3>
-          <p class="detail-card__text">English, Hindi, Arabic, Spanish, Chinese and more. AI voiceovers and avatars that take one campaign to many markets.</p>
-        </article>
-      </div>
-
-      <button class="details__arrow details__arrow--next" type="button" aria-label="Next cards">
-        <svg viewBox="0 0 60 40" aria-hidden="true">
-          <path d="M4 18 C16 21, 30 17, 52 20"/>
-          <path d="M40 7 C45 12, 49 16, 53 20 C49 24, 45 28, 39 33"/>
-        </svg>
-      </button>
-    </div>
-  </section>
-
-  <!-- ===================== SERVICES ===================== -->
-  <section class="services" id="services">
-    <div class="services__head">
-      <h2 class="services__title">Our Services</h2>
-      <svg class="services__star" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M50 0 L59 34 L86 14 L66 41 L100 50 L66 59 L86 86 L59 66 L50 100 L41 66 L14 86 L34 59 L0 50 L34 41 L14 14 L41 34 Z" fill="#ffe81e"/>
-      </svg>
-    </div>
-
-    <svg class="services__arrow services__arrow--tl" viewBox="0 0 40 40" aria-hidden="true">
-      <path d="M8 8 L30 30 M30 14 L30 30 L14 30"/>
-    </svg>
-    <svg class="services__arrow services__arrow--br" viewBox="0 0 40 40" aria-hidden="true">
-      <path d="M8 8 L30 30 M30 14 L30 30 L14 30"/>
-    </svg>
-
-    <div class="services__stack">
-
-      <article class="service-card service-card--lime">
-        <h3 class="service-card__name"><span class="service-card__num">01</span> AI Films</h3>
-        <p class="service-card__desc">Cinematic brand films, commercials, short films and music videos, without a crew, a location or a reshoot.</p>
-      </article>
-
-      <article class="service-card service-card--lime">
-        <h3 class="service-card__name"><span class="service-card__num">02</span> AI Ad Campaigns</h3>
-        <p class="service-card__desc">Concept-led campaigns and ad variations for Meta, TikTok and YouTube, built for launches, social and lead generation.</p>
-      </article>
-
-      <article class="service-card service-card--outline">
-        <h3 class="service-card__name"><span class="service-card__num">03</span> AI Visuals</h3>
-        <p class="service-card__desc">Product photography, fashion imagery, key visuals and posters that look like a big-budget shoot.</p>
-      </article>
-
-      <article class="service-card service-card--lime">
-        <h3 class="service-card__name"><span class="service-card__num">04</span> Real Estate Films</h3>
-        <p class="service-card__desc">Off-plan launch films, listing videos and lifestyle films that help developers and agents sell homes before they're built.</p>
-      </article>
-
-      <article class="service-card service-card--lime">
-        <h3 class="service-card__name"><span class="service-card__num">05</span> AI Avatars</h3>
-        <p class="service-card__desc">Digital spokespeople and virtual presenters for your brand, speaking multiple languages, at any scale.</p>
-      </article>
-
-      <article class="service-card service-card--outline">
-        <h3 class="service-card__name"><span class="service-card__num">06</span> AI UGC</h3>
-        <p class="service-card__desc">Creator-style videos, product testimonials, reels and hooks made for social, at the volume it demands.</p>
-      </article>
-
-      <article class="service-card service-card--lime">
-        <h3 class="service-card__name"><span class="service-card__num">07</span> Creative Development</h3>
-        <p class="service-card__desc">From concept and script to storyboards and production, built around what makes your brand worth watching.</p>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ===================== FOUNDERS ===================== -->
-  <section class="team" id="team">
-    <h2 class="team__title">Meet the Potatoes</h2>
-
-    <article class="founder founder--left">
-      <div class="founder__media">
-        <div class="founder__frame founder__frame--pink">
-          <img class="founder__photo" loading="lazy" decoding="async" src="Assets/C-Founder-web.jpg" alt="Shambhavi Sugam, Founder &amp; COO of Two Potatoes" />
+      <div class="rail" tabindex="0" aria-label="Video examples, scroll sideways for more">
+        <div class="rail__track">
+          <figure class="card">
+            <video class="card__video" src="Assets/Hero%20Section/web/Watch%20AI%20Video.mp4" poster="Assets/posters/Watch%20AI%20Video.jpg" muted loop playsinline preload="metadata"></video>
+            <figcaption class="card__meta"><span class="card__name">Product Close-up</span><span class="card__tag">Luxury</span></figcaption>
+          </figure>
+          <figure class="card">
+            <video class="card__video" src="Assets/Videos/web/Product.mp4" poster="Assets/posters/Product.jpg" muted loop playsinline preload="metadata"></video>
+            <figcaption class="card__meta"><span class="card__name">Product Motion</span><span class="card__tag">Social / Paid ads</span></figcaption>
+            <button class="card__play" type="button" data-film="Product" data-more="Perfume" data-ratio="9 / 16" data-title="Product Motion" aria-label="Watch Product Motion with sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9 H8 L13 5 V19 L8 15 H4 Z"/><path class="wave" d="M16.5 8.5 Q19 12 16.5 15.5 M19 6 Q23 12 19 18"/></svg></button>
+          </figure>
+          <figure class="card">
+            <video class="card__video" src="Assets/Hero%20Section/web/13th%20Aug.mp4" poster="Assets/posters/13th%20Aug.jpg" muted loop playsinline preload="metadata"></video>
+            <figcaption class="card__meta"><span class="card__name">Surreal VFX</span><span class="card__tag">Social / Paid ads</span></figcaption>
+          </figure>
+          <figure class="card">
+            <video class="card__video" src="Assets/Videos/web/Apple%20AI.mp4" poster="Assets/posters/Apple%20AI.jpg" muted loop playsinline preload="metadata"></video>
+            <figcaption class="card__meta"><span class="card__name">Commercial</span><span class="card__tag">Cinematic</span></figcaption>
+            <button class="card__play" type="button" data-film="Apple AI" data-ratio="9 / 16" data-title="Commercial" aria-label="Watch Commercial with sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9 H8 L13 5 V19 L8 15 H4 Z"/><path class="wave" d="M16.5 8.5 Q19 12 16.5 15.5 M19 6 Q23 12 19 18"/></svg></button>
+          </figure>
+          <figure class="card">
+            <video class="card__video" src="Assets/Videos/web/Launch.mp4" poster="Assets/posters/Launch.jpg" muted loop playsinline preload="none"></video>
+            <figcaption class="card__meta"><span class="card__name">Brand Story</span><span class="card__tag">Cinematic</span></figcaption>
+          </figure>
+          <figure class="card">
+            <video class="card__video" src="Assets/Videos/web/Bikini.mp4" poster="Assets/posters/Bikini.jpg" muted loop playsinline preload="none"></video>
+            <figcaption class="card__meta"><span class="card__name">Lifestyle</span><span class="card__tag">Social / Paid ads</span></figcaption>
+            <button class="card__play" type="button" data-film="Bikini" data-ratio="9 / 16" data-title="Lifestyle" aria-label="Watch Lifestyle with sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9 H8 L13 5 V19 L8 15 H4 Z"/><path class="wave" d="M16.5 8.5 Q19 12 16.5 15.5 M19 6 Q23 12 19 18"/></svg></button>
+          </figure>
         </div>
-        <span class="founder__badge founder__badge--pink">Founder</span>
       </div>
-      <div class="founder__info">
-        <span class="founder__kicker">Potato One</span>
-        <h3 class="founder__name">Shambhavi Sugam</h3>
-        <span class="founder__role">Founder &amp; COO</span>
-        <p class="founder__bio">The force that keeps Two Potatoes moving. Shambhavi brings structure to the creative chaos, turning big ideas into well-run projects, strong partnerships, and work that actually gets shipped.</p>
-        <p class="founder__bio">She leads operations and business development, working directly with brands and their teams so every project lands on time and on brief.</p>
-        <ul class="founder__facts">
-          <li>Operations &amp; business development</li>
-          <li>Client partnerships &amp; project management</li>
-          <li>Keeping the potatoes on track</li>
+    </section>
+
+    <!-- ===================== WORK ===================== -->
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="head reveal">
+          <p class="eyebrow eyebrow--plain">01 / Work</p>
+          <h2>Made to stop the scroll. <span class="hl">Built to sell.</span></h2>
+          <p class="sub">Client work and Two Potatoes originals. Tap any film with a speaker to watch it with sound.</p>
+        </div>
+
+        <div class="grid grid--work">
+          <figure class="card card--tile reveal">
+            <video class="card__video" src="Assets/Videos/web/Real%20Estate.mp4" poster="Assets/posters/Real%20Estate.jpg" muted loop playsinline preload="none"></video>
+            <figcaption class="card__meta"><span class="card__name">Real Estate</span><span class="card__tag">Cinematic</span></figcaption>
+            <button class="card__play" type="button" data-film="Real Estate" data-ratio="16 / 9" data-title="Real Estate" aria-label="Watch Real Estate with sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9 H8 L13 5 V19 L8 15 H4 Z"/><path class="wave" d="M16.5 8.5 Q19 12 16.5 15.5 M19 6 Q23 12 19 18"/></svg></button>
+          </figure>
+          <figure class="card card--tile reveal">
+            <video class="card__video" src="Assets/Videos/web/Cecil%20Wright%20-%20Felicita.mp4" poster="Assets/posters/Cecil%20Wright%20-%20Felicita.jpg" muted loop playsinline preload="none"></video>
+            <figcaption class="card__meta"><span class="card__name">Luxury</span><span class="card__tag">Cinematic</span></figcaption>
+            <button class="card__play" type="button" data-film="Cecil Wright - Felicita" data-ratio="16 / 9" data-title="Luxury" aria-label="Watch Luxury with sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9 H8 L13 5 V19 L8 15 H4 Z"/><path class="wave" d="M16.5 8.5 Q19 12 16.5 15.5 M19 6 Q23 12 19 18"/></svg></button>
+          </figure>
+          <figure class="card card--tile reveal">
+            <img class="card__video" src="Assets/posters/Perfume.jpg" alt="" loading="lazy" decoding="async" />
+            <figcaption class="card__meta"><span class="card__name">Fragrance</span><span class="card__tag">Social / Paid ads</span></figcaption>
+            <button class="card__play" type="button" data-film="Perfume" data-ratio="9 / 16" data-title="Fragrance" aria-label="Watch Fragrance with sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9 H8 L13 5 V19 L8 15 H4 Z"/><path class="wave" d="M16.5 8.5 Q19 12 16.5 15.5 M19 6 Q23 12 19 18"/></svg></button>
+          </figure>
+          <figure class="card card--tile reveal">
+            <video class="card__video" src="Assets/web/Landing%20Page.mp4" poster="Assets/posters/Landing%20Page.jpg" muted loop playsinline preload="none"></video>
+            <figcaption class="card__meta"><span class="card__name">Worldbuilding</span><span class="card__tag">Cinematic</span></figcaption>
+          </figure>
+          <figure class="card card--tile reveal">
+            <video class="card__video" src="Assets/Hero%20Section/web/Double%20Horse.mp4" poster="Assets/posters/Double%20Horse.jpg" muted loop playsinline preload="none"></video>
+            <figcaption class="card__meta"><span class="card__name">Food &amp; Beverage</span><span class="card__tag">Social / Paid ads</span></figcaption>
+          </figure>
+          <figure class="card card--tile reveal">
+            <video class="card__video" src="Assets/Hero%20Section/web/24th%20Aug.mp4" poster="Assets/posters/24th%20Aug.jpg" muted loop playsinline preload="none"></video>
+            <figcaption class="card__meta"><span class="card__name">Short Film</span><span class="card__tag">Cinematic</span></figcaption>
+          </figure>
+        </div>
+        <p class="note">Some concept ads are made by Two Potatoes for demonstration only. No affiliation with the brands shown.</p>
+      </div>
+    </section>
+
+    <!-- ===================== HOW WE DO IT ===================== -->
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="panel reveal">
+          <p class="eyebrow eyebrow--plain">How we do it</p>
+          <h2>Studio craft. <span class="hl">AI speed.</span></h2>
+          <p class="panel__text">Every video is art-directed like a real shoot, built in our AI pipeline and polished by hand. You get cinematic craft and enough volume to keep your feed and your ads fresh, in days instead of weeks.</p>
+          <p class="panel__strong">Big-shoot look. No shoot.</p>
+          <ul class="chips">
+            <li>Hyper-realistic</li>
+            <li>Cinematic</li>
+            <li>Art-directed</li>
+            <li>Human-polished</li>
+            <li>Multilingual</li>
+            <li>9:16 · 1:1 · 16:9</li>
+            <li>Ads &amp; organic</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== INDUSTRIES MARQUEE ===================== -->
+    <div class="marquee" aria-label="Industries we work with">
+      <ul class="marquee__track">
+        <li>Beauty &amp; fragrance</li><li>Fashion</li><li>Food &amp; beverage</li><li>Real estate</li><li>Luxury</li><li>Hospitality</li><li>E-commerce</li><li>Apps &amp; tech</li>
+        <li aria-hidden="true">Beauty &amp; fragrance</li><li aria-hidden="true">Fashion</li><li aria-hidden="true">Food &amp; beverage</li><li aria-hidden="true">Real estate</li><li aria-hidden="true">Luxury</li><li aria-hidden="true">Hospitality</li><li aria-hidden="true">E-commerce</li><li aria-hidden="true">Apps &amp; tech</li>
+      </ul>
+    </div>
+
+    <!-- ===================== PLAYBOOK ===================== -->
+    <section class="section" id="playbook">
+      <div class="wrap">
+        <div class="head reveal">
+          <p class="eyebrow eyebrow--plain">02 / Playbook</p>
+          <h2>3 steps.</h2>
+          <p class="sub">Built to ship fast and find what works.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__num">01 / Brief</span>
+            <h3 class="step__title">Send us your product</h3>
+            <p class="step__text">A clear product shot, your audience and the angle you want. No shoot, no logistics, no samples to ship.</p>
+            <svg class="step__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 L12 4 M5.5 4 H12 V10.5"/></svg>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">02 / Production</span>
+            <h3 class="step__title">We build it</h3>
+            <p class="step__text">Concepts, scripts and cuts with different hooks and CTAs, finished and ready to run. Human art direction, AI production.</p>
+            <svg class="step__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 L12 4 M5.5 4 H12 V10.5"/></svg>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">03 / Launch</span>
+            <h3 class="step__title">You post, run and learn</h3>
+            <p class="step__text">Post it on your feed or run it as ads on Meta, TikTok and YouTube. Need more? We make more on demand.</p>
+            <svg class="step__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 L12 4 M5.5 4 H12 V10.5"/></svg>
+          </li>
+        </ol>
+
+        <ul class="stats">
+          <li class="stat reveal"><b>3</b><span>Working days to your first video, once your concept is approved.</span></li>
+          <li class="stat reveal"><b>FREE</b><span>First video for your brand. Judge it before you decide.</span></li>
+          <li class="stat reveal"><b>1</b><span>Team from idea to final cut. No hand-offs, no middlemen.</span></li>
+          <li class="stat reveal"><b>Any</b><span>Platform: Meta, TikTok, YouTube, your website or the big screen.</span></li>
         </ul>
-        <div class="founder__links">
-          <a href="https://www.linkedin.com/in/shambhavi-sugam-165022444/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">LinkedIn</a>
-          <a href="https://www.linkedin.com/in/shambhavi-sugam-165022444/" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Say Hello</a>
-        </div>
       </div>
-    </article>
+    </section>
 
-    <article class="founder founder--right">
-      <div class="founder__media">
-        <div class="founder__frame">
-          <img class="founder__photo" loading="lazy" decoding="async" src="Assets/Founder.jpeg" alt="Abhigyan Gupta, Founder &amp; AI Filmmaker at Two Potatoes" />
+    <!-- ===================== WHY ===================== -->
+    <section class="section">
+      <div class="wrap">
+        <div class="head reveal">
+          <p class="eyebrow eyebrow--plain">Why Two Potatoes</p>
+          <h2>Shot like a film. <span class="hl">Shipped like a post.</span></h2>
+          <p class="sub">While a classic shoot is still booking locations, your competitor has already posted.</p>
         </div>
-        <span class="founder__badge">Founder</span>
+
+        <div class="compare reveal" tabindex="0" aria-label="Comparison table, scroll sideways on small screens">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr">Compared on</span></th>
+                <th scope="col">Classic agency</th>
+                <th scope="col" class="is-us">Two Potatoes</th>
+                <th scope="col">UGC creator</th>
+                <th scope="col">In-house</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">First video turnaround</th><td>2 to 4 weeks</td><td class="is-us">Within 3 working days</td><td>1 to 2 weeks</td><td>Varies</td></tr>
+              <tr><th scope="row">Shoot and logistics</th><td>Yes</td><td class="is-us">None</td><td>Ship the product</td><td>Yes</td></tr>
+              <tr><th scope="row">Volume per month</th><td>Limited</td><td class="is-us">Scales on demand</td><td>A handful</td><td>Low</td></tr>
+              <tr><th scope="row">Variations of one ad</th><td>Billed extra</td><td class="is-us">Built into the process</td><td>Needs a reshoot</td><td>Slow</td></tr>
+              <tr><th scope="row">Cinematic look</th><td>Yes, at a cost</td><td class="is-us">Every video</td><td>Rarely</td><td>Depends on the team</td></tr>
+              <tr><th scope="row">Versions in other languages</th><td>Costly</td><td class="is-us">Built in</td><td>Rarely</td><td>Rarely</td></tr>
+              <tr><th scope="row">Try before you commit</th><td>No</td><td class="is-us">FREE first video</td><td>No</td><td>No</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="punch reveal">Every week you wait, <span class="hl">a competitor posts.</span></p>
       </div>
-      <div class="founder__info">
-        <span class="founder__kicker">Potato Two</span>
-        <h3 class="founder__name">Abhigyan Gupta</h3>
-        <span class="founder__role">Founder &amp; AI Filmmaker</span>
-        <p class="founder__bio">The mind behind Two Potatoes. An AI filmmaker obsessed with turning bold ideas into cinematic visuals, films, and worlds that feel impossible to ignore.</p>
-        <p class="founder__bio">At Two Potatoes, he leads the creative vision from concept to final frame, combining storytelling, visual craft and generative AI to make ideas come alive, often before they even exist.</p>
-        <ul class="founder__facts">
-          <li>AI films &amp; visual storytelling</li>
-          <li>Creative direction &amp; concept development</li>
-          <li>Always testing what AI can do next</li>
+    </section>
+
+    <!-- ===================== SERVICES / TRACKS ===================== -->
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="head reveal">
+          <p class="eyebrow eyebrow--plain">03 / What we make</p>
+          <h2>2 ways to work with us.</h2>
+          <p class="sub">Short videos that keep your feed and ads moving, or cinematic films people remember. Every project is shaped around your brief.</p>
+        </div>
+
+        <div class="tracks">
+          <article class="track reveal">
+            <p class="eyebrow eyebrow--plain">Track 1 / Social &amp; ads</p>
+            <h3>Videos for your feed and your ads</h3>
+            <p>A steady flow of scroll-stopping videos, ready to post or run. Built to test hooks, angles and offers until one wins.</p>
+            <ul class="ticks">
+              <li>Product motion, UGC style, surreal VFX and trend remixes</li>
+              <li>AI avatars and virtual presenters</li>
+              <li>9:16 vertical, ready for Meta, TikTok and Shorts</li>
+              <li>First video within 3 working days</li>
+            </ul>
+          </article>
+          <article class="track reveal">
+            <p class="eyebrow eyebrow--plain">Track 2 / Cinematic</p>
+            <h3>Films people remember</h3>
+            <p>Brand films, launches and short films, directed like a movie with a story, deliberate shots, mood lighting and sound.</p>
+            <ul class="ticks">
+              <li>Brand films, commercials and music videos</li>
+              <li>Real estate launches, listings and lifestyle films</li>
+              <li>Storyboard approved before we generate</li>
+              <li>16:9 for your website, YouTube and the big screen</li>
+            </ul>
+          </article>
+        </div>
+        <p class="caps caps--center">AI visuals, posters and key art also available · Ask us</p>
+      </div>
+    </section>
+
+    <!-- ===================== BOOK A CALL ===================== -->
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="call reveal">
+          <div class="call__body">
+            <p class="eyebrow eyebrow--plain eyebrow--light">Book a call</p>
+            <h3>Prefer to talk first?</h3>
+            <ul class="call__chips">
+              <li>Not sure where to start?</li>
+              <li>Need a lot of videos a month?</li>
+              <li>Planning a longer brand film?</li>
+            </ul>
+          </div>
+          <p class="call__aside"><b>Quick call.</b> FREE. No commitment.</p>
+          <a href="#contact" class="btn btn--pink btn--lg call__btn">Book a call <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 L12 4 M5.5 4 H12 V10.5"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ZERO RISK ===================== -->
+    <section class="section">
+      <div class="wrap">
+        <div class="head reveal">
+          <p class="eyebrow eyebrow--plain">04 / Zero risk</p>
+          <h2>Don't take our word for it. <span class="hl">Watch it.</span></h2>
+          <p class="sub">We make a real video for your brand before you spend anything. Like it? Let's keep going. Don't? You walk away, no strings.</p>
+        </div>
+        <ul class="perks">
+          <li class="perk reveal"><h3>FREE first video</h3><p>See the result on your own product before you decide. Limited to 10 brands a month.</p></li>
+          <li class="perk reveal"><h3>See every concept first</h3><p>You approve the idea and the script before we produce anything.</p></li>
+          <li class="perk reveal"><h3>Human-polished</h3><p>Every video is art-directed and checked by hand. Never raw AI output.</p></li>
+          <li class="perk reveal"><h3>No shoot, no logistics</h3><p>No crews, locations or samples to ship. Just your brief and your product.</p></li>
+          <li class="perk reveal"><h3>Speaks your customer's language</h3><p>Voiceovers and versions in the languages your customers actually speak.</p></li>
         </ul>
-        <div class="founder__links">
-          <a href="https://www.linkedin.com/in/abhigyan-gupta-438867175/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">LinkedIn</a>
-          <a href="https://www.linkedin.com/in/abhigyan-gupta-438867175/" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Say Hello</a>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="head reveal">
+          <p class="eyebrow eyebrow--plain">05 / FAQ</p>
+          <h2>What brands ask us.</h2>
+        </div>
+        <div class="faq">
+          <details class="faq__item" open>
+            <summary>How do I get a FREE video?</summary>
+            <div class="faq__body"><p>Fill in the form below with your brand and product. If you're one of this month's 10 brands, we make your first video and send it back, ready to post or run. Judge it before you decide anything.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>How fast is the first video?</summary>
+            <div class="faq__body"><p>Within 3 working days, once your concept is approved. Longer cinematic films take more time depending on length and complexity, and we agree the timeline with you up front.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Does it look like AI?</summary>
+            <div class="faq__body"><p>We direct every video like a real shoot, with lighting, camera moves and pacing planned frame by frame, then polish it by hand. Your audience should notice the story, not the tool.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>What do you need from me?</summary>
+            <div class="faq__body"><p>A clear product shot or a few images, who you're talking to and what you want them to do. Renders, mood boards or past ads help too, but they're not required.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Which industries do you work with?</summary>
+            <div class="faq__body"><p>Beauty and fragrance, fashion, food and beverage, real estate, luxury, hospitality, e-commerce and apps. If you have a product, a place or a story, we can film it.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Which formats do I get?</summary>
+            <div class="faq__body"><p>9:16 vertical for Reels, TikTok and Shorts by default, plus 1:1 and 16:9 when you need them for feeds, YouTube, your website or a big screen.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Can you make videos in other languages?</summary>
+            <div class="faq__body"><p>Yes. We create voiceovers and versions in English, Hindi, Arabic and more, so one campaign can reach several markets.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>How much does it cost?</summary>
+            <div class="faq__body"><p>It depends on what you need: how many videos, how long and which style. Tell us about your project and we'll send a clear quote with no surprises.</p></div>
+          </details>
         </div>
       </div>
-    </article>
-  </section>
+    </section>
 
-  <!-- ===================== CTA / FOOTER ===================== -->
-  <section class="cta" id="contact">
-    <h2 class="cta__title">Let's make your brand<br/>impossible to ignore</h2>
-    <form class="brief" action="https://formsubmit.co/hola@twopotatoes.io" method="POST">
-      <input type="hidden" name="_subject" value="New project enquiry from twopotatoes website" />
-      <input type="hidden" name="_template" value="table" />
-      <input type="text" name="_honey" class="brief__honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <!-- ===================== FINAL CTA + FORM ===================== -->
+    <section class="section section--tight" id="contact">
+      <div class="wrap">
+        <div class="final reveal">
+          <div class="final__text">
+            <h2>We'll make your first video. <span class="hl">FREE.</span></h2>
+            <p>Send us your product shot, we send back a video ready to post or run. Judge it before you decide. We make <b>10 FREE videos a month</b>. When this month's slots are gone, the next round opens on the 1st.</p>
+            <p class="final__nudge">You could close this tab. Or be live this week.</p>
+            <p class="caps">No card needed · No commitment</p>
+          </div>
 
-      <div class="brief__grid">
-        <label class="brief__field">
-          <span>Brand / company</span>
-          <input type="text" name="Brand or company" placeholder="Your brand or company" required minlength="2" maxlength="80" autocomplete="organization" />
-        </label>
-        <label class="brief__field">
-          <span>Email ID</span>
-          <input type="email" name="email" placeholder="you@brand.com" required maxlength="120" autocomplete="email" />
-        </label>
-        <label class="brief__field">
-          <span>Website <em>(if any)</em></span>
-          <input type="text" name="Website" placeholder="brand.com" maxlength="120" autocomplete="url" inputmode="url" />
-        </label>
-        <label class="brief__field">
-          <span>Instagram <em>(if any)</em></span>
-          <input type="text" name="Instagram" placeholder="@yourbrand" maxlength="60" pattern="@?[A-Za-z0-9._]{1,30}" title="Instagram handle, e.g. @yourbrand" />
-        </label>
-        <label class="brief__field brief__field--wide">
-          <span>WhatsApp number <em>(if any)</em></span>
-          <input type="tel" name="WhatsApp" placeholder="Include country code" maxlength="20" pattern="[0-9+\(\)\-\s]{7,20}" title="Phone number with country code" autocomplete="tel" />
-        </label>
+          <form class="brief" action="https://formsubmit.co/hola@twopotatoes.io" method="POST">
+            <input type="hidden" name="_subject" value="New FREE video application from twopotatoes website" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="text" name="_honey" class="brief__honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <label class="field">
+              <span>Brand / company</span>
+              <input type="text" name="Brand or company" placeholder="Your brand" required minlength="2" maxlength="80" autocomplete="organization" />
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input type="email" name="email" placeholder="you@brand.com" required maxlength="120" autocomplete="email" />
+            </label>
+            <div class="field-row">
+              <label class="field">
+                <span>Website <em>(optional)</em></span>
+                <input type="text" name="Website" placeholder="brand.com" maxlength="120" autocomplete="url" inputmode="url" />
+              </label>
+              <label class="field">
+                <span>Instagram <em>(optional)</em></span>
+                <input type="text" name="Instagram" placeholder="@yourbrand" maxlength="60" pattern="@?[A-Za-z0-9._]{1,30}" title="Instagram handle, e.g. @yourbrand" />
+              </label>
+            </div>
+            <label class="field">
+              <span>WhatsApp <em>(optional)</em></span>
+              <input type="tel" name="WhatsApp" placeholder="Include country code" maxlength="20" pattern="[0-9+\(\)\-\s]{7,20}" title="Phone number with country code" autocomplete="tel" />
+            </label>
+            <label class="field">
+              <span>What should we make? <em>(optional)</em></span>
+              <textarea name="Brief" rows="3" maxlength="1000" placeholder="Your product, your audience, where it will run"></textarea>
+            </label>
+
+            <button type="submit" class="btn btn--pink btn--lg brief__submit">Apply for my FREE video <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 L12 4 M5.5 4 H12 V10.5"/></svg></button>
+            <p class="brief__status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </div>
+    </section>
 
-      <button type="submit" class="btn btn--primary btn--lg brief__submit">Start a project</button>
-      <p class="brief__status" role="status" aria-live="polite"></p>
-    </form>
-  </section>
+  </main>
 
+  <!-- ===================== FOOTER ===================== -->
   <footer class="footer">
-    <img class="footer__logo-img" src="Assets/Logo/Logo%20Black.png" alt="Two Potatoes" loading="lazy" decoding="async" />
-    <div class="footer__social">
-      <a href="https://www.instagram.com/twopotatoes.ai/" class="footer__icon" aria-label="Two Potatoes on Instagram" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
-      </a>
-      <a href="https://www.linkedin.com/company/two-potatoes-next-gen-creative-house/" class="footer__icon" aria-label="Two Potatoes on LinkedIn" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="5.5" cy="5.5" r="2.1"/><rect x="3.6" y="9" width="3.8" height="11.5" rx=".6"/><path d="M10 9h3.5v1.7c.6-1.1 1.9-2 3.7-2 3.1 0 4.3 2 4.3 5.3v6.5h-3.8v-6c0-1.5-.5-2.5-1.9-2.5s-2 1-2 2.5v6H10z"/></svg>
-      </a>
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img src="Assets/Logo/Logo%20Black%20Wide.png" alt="Two Potatoes" width="480" height="182" loading="lazy" decoding="async" />
+          <p>AI video production AIgency. Ads, social content and cinematic films for brands that refuse to look like everyone else.</p>
+        </div>
+        <nav class="footer__col" aria-label="Studio">
+          <p class="caps">Studio</p>
+          <a href="#work">Work</a>
+          <a href="#playbook">Playbook</a>
+          <a href="#services">Services</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <nav class="footer__col" aria-label="Services">
+          <p class="caps">Services</p>
+          <a href="#services">Social &amp; ads</a>
+          <a href="#services">Cinematic films</a>
+          <a href="#services">Real estate films</a>
+          <a href="#services">AI avatars</a>
+        </nav>
+        <nav class="footer__col" aria-label="Contact">
+          <p class="caps">Contact</p>
+          <a href="#contact">FREE first video</a>
+          <a href="mailto:hola@twopotatoes.io">hola@twopotatoes.io</a>
+          <a href="https://www.instagram.com/twopotatoes.ai/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.linkedin.com/company/two-potatoes-next-gen-creative-house/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Two Potatoes Studio</span>
+        <span>All rights reserved.</span>
+      </div>
     </div>
-    <span class="footer__copy">© 2026 Two Potatoes Studio</span>
   </footer>
 
-  </div>
+  <!-- floating chat button: goes to the form until a WhatsApp number is added -->
+  <a class="chat" href="#contact" aria-label="Talk to us">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5 A2.5 2.5 0 0 1 6.5 3 H17.5 A2.5 2.5 0 0 1 20 5.5 V14 A2.5 2.5 0 0 1 17.5 16.5 H10 L5.5 20.5 V16.5 A2.5 2.5 0 0 1 4 14 Z"/><path d="M8.5 9.8 H8.6 M12 9.8 H12.1 M15.4 9.8 H15.5"/></svg>
+  </a>
 
   <!-- ===================== POP-UP VIDEO PLAYER ===================== -->
   <dialog class="player" aria-labelledby="player-title">
@@ -484,6 +484,5 @@
     <p class="player__hint" hidden>Scroll for next video</p>
   </dialog>
 
-  <script src="script.js?v=20"></script>
 </body>
 </html>
